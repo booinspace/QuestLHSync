@@ -29,7 +29,7 @@ class HeadsetLink {
   void SetWanted(bool w) { wanted_ = w; }             // an eligible HMD is in SteamVR
   void SetHosts(const std::vector<std::string> &h);   // manual addresses (settings): asked and tried over TCP too
   void SetPreferred(const std::string &serial);       // pick this headset when several answer
-  void SetFamily(const std::string &family);          // SteamVR's HMD (QuestFamily): skip other kinds of headset
+  void SetFamily(const std::string &family);          // SteamVR's HMD (HeadsetFamily): skip other kinds of headset
   void SetStreamer(const std::string &driver);        // SteamVR's streamer: with several headsets, the one last used
                                                       // with it comes first when the kind can't tell
   void SetMemory(const std::string &path);            // the headsets' addresses, kept there: tried over TCP when
@@ -72,4 +72,4 @@ double QpcNow();  // seconds, QueryPerformanceCounter
 
 // "Quest Pro", "Quest 3" (the 3S too) or "Steam Frame" from a model name, device codename or serial, whatever spells
 // it ("Meta Quest Pro", "Oculus Quest 3", "CREOLECAST-QUEST3S", "eureka", "Deckard MP", ...); "" for anything else
-std::string QuestFamily(const std::string &text);
+std::string HeadsetFamily(const std::string &text);

@@ -96,7 +96,7 @@ void HeadsetLink::SetStreamer(const std::string &driver) {
   streamer_ = driver;
 }
 
-std::string QuestFamily(const std::string &text) {
+std::string HeadsetFamily(const std::string &text) {
   std::string s;
   for (char c : text)
     if (isalnum((unsigned char)c)) s += (char)tolower((unsigned char)c);
@@ -104,12 +104,15 @@ std::string QuestFamily(const std::string &text) {
   if (has("questpro") || has("seacliff")) return "Quest Pro";
   if (has("quest3") || has("eureka") || has("panther")) return "Quest 3";
   if (has("steamframe") || has("deckard")) return "Steam Frame";
+  if (has("galaxyxr") || s == "xrvst2ue" || s == "xrvst2" || s == "smi610") return "Galaxy XR";
   return "";
 }
 
 // a headset of this model can be SteamVR's HMD (family "" or an unnamed model: can't tell, so yes)
 static bool Fits(const std::string &family, const std::string &model) {
-  std::string f = QuestFamily(model);
+  std::string f = HeadsetFamily(model);
+  // A generic Steam Link HMD needs an explicit Galaxy XR identification from the companion.
+  if (family == "Galaxy XR") return f == family;
   return family.empty() || f.empty() || f == family;
 }
 
